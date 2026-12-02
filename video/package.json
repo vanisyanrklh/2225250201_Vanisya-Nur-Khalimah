@@ -1,0 +1,16 @@
+{
+  "name": "geokubal-video",
+  "private": true,
+  "type": "module",
+  "description": "Pembuat video pembelajaran Geokubal (narasi TTS Piper + animasi 3D aplikasi → MP4)",
+  "scripts": {
+    "siapkan": "node siapkan-alat.mjs",
+    "suara": "node buat-suara.mjs",
+    "rekam": "node rekam.mjs",
+    "semua": "node siapkan-alat.mjs && node buat-suara.mjs && node rekam.mjs"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "5.2.0",
+    "playwright-core": "1.48.2"
+  }
+}

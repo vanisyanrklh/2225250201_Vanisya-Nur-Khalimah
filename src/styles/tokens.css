@@ -1,0 +1,113 @@
+/* Token desain Geokubal — tema "akademi sihir": perkamen + merah anggur + emas,
+   langit malam di zona main (docs/05-UI-UX.md bagian 3). Warna p/l/t/s tidak berubah. */
+:root {
+  /* dasar — perkamen hangat */
+  --bg: #f7efdd;
+  --bg-alt: #ece0c3;
+  --bg-elev: #fffaf0;
+  --text: #2a1d14;
+  --text-soft: #6b5440;
+  --garis: #e2d2ae;
+  --garis-tebal: #2a1d14;
+
+  /* aksen merah anggur (burgundy) */
+  --coral: #8e2433; /* bidang besar dengan teks tebal besar */
+  --primary: #7a1f2b; /* tombol: teks putih (kontras ≥ 4.5:1) */
+  --primary-teks: #7a1f2b; /* teks aksen di atas perkamen/putih */
+  --coral-tua: #5c1621; /* latar gelap dengan teks putih kecil */
+  --primary-soft: #f2dcd6;
+  --primary-bayang: #4a111a; /* bayang bawah tombol utama */
+  --on-primary: #ffffff;
+
+  /* emas & langit malam (zona main saja) */
+  --emas: #e0b84a;
+  --emas-tua: #a87d12;
+  --malam: #1b1838;
+  --malam-2: #2d2560;
+  --malam-teks: #f6ecd2;
+
+  /* ubin menu — warna permata lembut (teks gelap di atasnya) */
+  --ubin-ungu: #b7a4f0;
+  --ubin-mint: #8fd3b0;
+  --ubin-biru: #8db8ef;
+  --ubin-pink: #e99aa9;
+  --ubin-kuning: #f2c75c;
+  --ubin-teks: #1f1a17;
+
+  /* maskot Kubi si penyihir kubus */
+  --maskot-depan: #6a4fd0;
+  --maskot-samping: #5039a8;
+  --maskot-atas: #9b86f0;
+  --topi: #2d2560;
+
+  /* warna ukuran (signaling) — tetap sama di gambar, soal, rumus */
+  --p-panjang: #1864ab;
+  --l-lebar: #237032;
+  --t-tinggi: #c2410c;
+  --s-sisi: #6741d9;
+  --p-bg: #e7f5ff;
+  --l-bg: #e6f7ea;
+  --t-bg: #fff0e0;
+  --s-bg: #f1edff;
+
+  --benar: #237032;
+  --benar-bg: #e6f7ea;
+  --salah: #c92a2a;
+  --salah-bg: #ffeceb;
+  --info: #1864ab;
+  --info-bg: #e7f5ff;
+  --sorot-bg: #ffefb3;
+
+  --radius: 20px;
+  --radius-kecil: 14px;
+  --bayang: 0 2px 0 rgba(43, 33, 27, 0.06), 0 6px 18px rgba(43, 33, 27, 0.06);
+  --huruf: 18px;
+  --font-judul: 'Cinzel Decorative', Georgia, serif; /* hanya logo & judul zona main */
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #15132b;
+    --bg-alt: #221e42;
+    --bg-elev: #1f1b3a;
+    --text: #f3ead8;
+    --text-soft: #c1b5d8;
+    --garis: #363160;
+    --garis-tebal: #0d0b1c;
+
+    --coral: #e0b84a;
+    --primary: #e0b84a;
+    --primary-teks: #f0cd6a;
+    --coral-tua: #6b1f2c;
+    --primary-soft: #3a3020;
+    --primary-bayang: #8a6510;
+    --on-primary: #1a1530;
+    --malam: #0e0c20;
+    --topi: #3b3180;
+
+    --p-panjang: #74c0fc;
+    --l-lebar: #8ce99a;
+    --t-tinggi: #ffa94d;
+    --s-sisi: #b197fc;
+    --p-bg: #1b2a3a;
+    --l-bg: #1c2e22;
+    --t-bg: #33261a;
+    --s-bg: #2a2340;
+
+    --benar: #8ce99a;
+    --benar-bg: #1c2e22;
+    --salah: #ffa8a8;
+    --salah-bg: #3a1f1f;
+    --info: #74c0fc;
+    --info-bg: #1b2a3a;
+    --sorot-bg: #4a3f12;
+    --bayang: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-huruf='besar'] {
+  --huruf: 22px;
+}

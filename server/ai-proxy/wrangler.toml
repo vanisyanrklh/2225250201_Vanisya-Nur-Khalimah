@@ -1,0 +1,22 @@
+# Server perantara AI Geokubal — Cloudflare Workers (paket gratis cukup) → Groq.
+# API key Groq TIDAK ditulis di sini. Simpan sebagai secret (terenkripsi di Cloudflare):
+#   npm run simpan-key        (= npx wrangler secret put GROQ_API_KEY)
+name = "geokubal-ai"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+[vars]
+# Model Groq, dipisah koma = urutan cadangan (kuota habis / model dihentikan → coba berikutnya).
+# Daftar model terbaru: https://console.groq.com/docs/models
+GROQ_MODEL = "openai/gpt-oss-20b,openai/gpt-oss-120b"
+# Asal (website) yang boleh memakai server ini, dipisah koma.
+ASAL_DIIZINKAN = "https://geokubal.github.io,http://localhost:5173,http://localhost:4173,https://localhost,capacitor://localhost"
+
+# Batas 15 pertanyaan per menit per perangkat (Workers Rate Limiting).
+[[ratelimits]]
+name = "PEMBATAS"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 15
+  period = 60

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Geokubal</string>
+    <string name="title_activity_main">Geokubal</string>
+    <string name="package_name">id.geokubal.app</string>
+    <string name="custom_url_scheme">id.geokubal.app</string>
+</resources>

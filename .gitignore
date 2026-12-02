@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.log
+android/app/build/
+android/.gradle/
+android/local.properties
+
+# rahasia lokal (jangan di-commit)
+.env.local
+.env.*.local
+server/ai-proxy/.dev.vars
+server/ai-proxy/.wrangler/
+server/ai-proxy/node_modules/
+
+# rahasia (API key) — jangan pernah di-commit
+.env
+
+# alat & hasil pembuat video (besar, dibuat ulang dengan npm run semua di folder video)
+video/node_modules/
+video/.alat/
+video/suara/
+video/hasil/

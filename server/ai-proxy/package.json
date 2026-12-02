@@ -1,0 +1,15 @@
+{
+  "name": "geokubal-ai-proxy",
+  "private": true,
+  "type": "module",
+  "description": "Server perantara AI (Groq) untuk Geokubal — Cloudflare Worker",
+  "scripts": {
+    "login": "wrangler login",
+    "simpan-key": "wrangler secret put GROQ_API_KEY",
+    "deploy": "wrangler deploy",
+    "log": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

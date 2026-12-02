@@ -60,3 +60,15 @@ Kriteria layak: rata-rata skor ≥ 3,25 dari 4 (atau ≥ 80%). Revisi sesuai sar
 ## 5. Etika
 - Izin sekolah, persetujuan orang tua, dan persetujuan siswa (seperti pada wawancara S02).
 - Data siswa memakai kode (S01, S02, …), bukan nama.
+
+### Etika fitur AI (Tanya Kubi — Groq)
+- Fitur AI default **mati**; siswa menyalakannya sendiri setelah membaca layar persetujuan.
+- Yang dikirim hanya teks soal, langkah, isian, dan pertanyaan siswa — **tanpa nama atau progres**.
+  Groq tidak memakai input/output untuk melatih model; log maks. 30 hari (aktifkan *Zero Data Retention*);
+  server di Amerika Serikat.
+- Syarat layanan Groq: pemilik akun ≥ 18 tahun; pemilik aplikasi bertanggung jawab atas kepatuhan hukum
+  bila aplikasi dipakai anak. Karena itu, untuk uji coba di sekolah gunakan **surat izin sekolah dan
+  orang tua** (UU PDP: pemrosesan data anak memerlukan persetujuan orang tua/wali) yang menyebut bahwa
+  pertanyaan siswa diproses layanan AI pihak ketiga di luar Indonesia.
+- Catat dalam laporan penelitian bahwa jawaban AI bisa keliru; Kubi dibatasi memberi petunjuk, bukan jawaban.
+- Bila AI dipakai sebagai variabel penelitian, bandingkan kelompok "AI mati" vs "AI aktif" secara terpisah.

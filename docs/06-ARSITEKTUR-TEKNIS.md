@@ -143,3 +143,34 @@ Google Play (opsional) memerlukan akun pengembang dan kebijakan privasi untuk ap
 ## 7. Keamanan & Privasi
 - Tanpa login, tanpa pelacakan pihak ketiga, tanpa iklan.
 - Jika kelak menambah analitik untuk penelitian: data anonim, dengan izin sekolah & orang tua.
+
+## 8. Fitur AI "Tanya Kubi" (v0.6, opsional)
+
+```
+HP siswa (geokubal.github.io)
+   │ POST /tanya  { mode, konteks: {soal, langkah, isianSiswa}, riwayat }   ← tanpa nama/progres
+   ▼
+Cloudflare Worker `geokubal-ai` (server/ai-proxy)   ← secret GROQ_API_KEY
+   │ • CORS hanya geokubal.github.io, localhost, Capacitor
+   │ • rate limit 15/menit/IP • batas ukuran teks • instruksi Kubi dikunci di server
+   │ • GROQ_MODEL = "openai/gpt-oss-20b,openai/gpt-oss-120b" (cadangan bila 429/400/404/5xx)
+   ▼
+Groq API  https://api.groq.com/openai/v1/chat/completions  (reasoning_effort "low", max_completion_tokens 700)
+```
+
+| Mode | Kapan | Isi |
+|---|---|---|
+| `tutor` | tombol **💬 Tanya Kubi** di layar soal | obrolan singkat; Kubi memberi petunjuk/pertanyaan balik |
+| `kesalahan` | setelah salah ≥ 2× di satu langkah, siswa menekan **Minta Kubi jelaskan** | penjelasan lembut penyebab salah + 1 petunjuk |
+| `konsep` | Modul 1 (materi & kuis), Modul 2, Modul 3, Lab 3D | penjelasan konsep dengan contoh sehari-hari; di kuis tidak menyebut jawaban (jawaban kuis/total kubus satuan juga disensor di aplikasi) |
+| `sorot` | Modul 5, tahap Alat Sorot (membaca soal cerita) | membimbing mencari kata kunci; **tidak menyebut angka apa pun** dari soal (`angkaDiSoal()` disensor) |
+| `tantangan` | Tantangan "Tepat Penuh" | **hanya strategi umum** (faktor, ubah satu ukuran); semua pembagi target disensor (`angkaTantangan()`) |
+
+Modul 0 (Tes Awal) sengaja **tanpa** Kubi agar hasil diagnosis murni. Aturan tiap mode ada di
+`INSTRUKSI_MODE` (server); panel obrolan dirender lewat portal ke `<body>`.
+
+Pengaman di aplikasi (`src/engine/ai.ts`): `angkaTerlarang()` (hasil hitung, volume penuh, jawaban akhir
+> 20) disensor menjadi "▢" oleh `sensorJawaban()`; `rapikanBalasan()` membuang markdown & membatasi
+4 kalimat. Galat kuota: `batas` (per menit) dan `kuota-harian` → pesan ramah. AI default mati
+(`pengaturan.ai`), hanya tampil bila `VITE_AI_URL` diisi, persetujuan diberikan, dan HP online.
+Tanpa AI, aplikasi tetap 100% berfungsi luring.

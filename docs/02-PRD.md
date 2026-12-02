@@ -1,6 +1,6 @@
 # 02 — Product Requirements Document (PRD)
 
-**Nama kerja aplikasi:** *RuangKu — Belajar Volume Kubus & Balok*
+**Nama aplikasi:** *Geokubal — Akademi Sihir Volume Kubus & Balok* (sebelumnya RuangKu)
 (nama dapat diganti)
 **Versi dokumen:** 0.1 (draf) · 11 November 2026
 **Pemilik produk:** Vanisya Nur Khalimah (S1 Pendidikan Matematika)
@@ -106,6 +106,10 @@ nyata, dan permainan, tetapi tidak menyukai tampilan yang ramai. Detail temuan:
 - F-20 Soal campuran: volume gabungan kubus + balok.
 - F-21 Lencana pencapaian sederhana (tanpa papan peringkat).
 - F-22 Mode suara (narasi teks-ke-suara untuk langkah).
+- F-23 **Tanya Kubi (asisten AI siswa)** — tanya-jawab singkat di layar soal via Groq, lewat server
+  perantara Cloudflare; default mati, dengan persetujuan (✅ v0.6).
+- F-24 **Penjelasan kesalahan oleh AI** — tersedia setelah salah 2× di satu langkah (✅ v0.6).
+- F-24 **Penjelasan kesalahan oleh AI** — tersedia setelah salah 2× di satu langkah (✅ dibuat v0.5).
 
 ### Won't have (MVP)
 - Login, server, dasbor guru, multiplayer, iklan.
