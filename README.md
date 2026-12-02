@@ -1,10 +1,51 @@
-# RuangKu — Aplikasi Belajar Volume Kubus & Balok (SMP)
+# Geokubal — Akademi Sihir Belajar Volume Kubus & Balok (SMP)
 
 Aplikasi pembelajaran matematika untuk siswa SMP yang berjalan di **web** dan **Android**,
 dirancang berdasarkan **Cognitive Load Theory** dan hasil wawancara siswa.
 
 **Pengembang:** Vanisya Nur Khalimah (2225250201) — S1 Pendidikan Matematika
 **Status:** MVP v0.1 (11 November 2026) — semua fitur *Must have* dan sebagian besar *Should have* sudah dibuat
+
+## Link Aplikasi
+
+**https://geokubal.github.io/**
+
+Bisa dibuka di HP **Android** (Chrome) dan **iPhone/iPad** (Safari), juga di laptop. Tanpa login.
+
+**Pasang seperti aplikasi (tanpa Play Store/App Store):** di dalam aplikasi ada tombol
+**📲 Pasang di HP** (layar pembuka, kartu di Beranda, dan menu Profil).
+- **Android (Chrome / Edge / Samsung Internet):** tombol langsung membuka dialog *Instal*.
+- **Android (Firefox, dll.):** panduan: menu ⋮ → *Tambahkan ke layar utama*.
+- **iPhone/iPad (Safari, juga Chrome iOS):** iOS tidak mengizinkan tombol instal otomatis, jadi
+  muncul panduan bergambar: *Bagikan* → *Tambah ke Layar Utama* → *Tambah*.
+- **Dibuka dari WhatsApp/Instagram:** aplikasi mendeteksinya dan meminta siswa membuka link di
+  Safari/Chrome dulu (ada tombol *Salin link*).
+- **Laptop (Chrome/Edge):** ikon *Instal* di bilah alamat atau tombol Pasang.
+
+Setelah terpasang: ikon Kubi di layar utama, terbuka layar penuh, pintasan saat ikon ditekan lama
+(Android: Lanjut belajar, Lab 3D, Tantangan).
+
+Setelah dibuka sekali dengan internet, aplikasi tetap bisa dipakai **tanpa internet**.
+Progres siswa tersimpan di HP masing-masing.
+
+**Memperbarui link setelah mengubah kode:** jalankan `npm run deploy`
+(otomatis test → build → kirim ke branch `gh-pages` repo `geokubal/geokubal.github.io`; link terbarui ±1 menit).
+
+## Fitur AI "Tanya Kubi" (Groq)
+
+Asisten belajar di layar soal (💬 **Tanya Kubi**) dan penjelasan kesalahan setelah salah 2× di satu
+langkah. Kubi memberi petunjuk, bukan jawaban. Default **mati**; siswa menyalakannya di *Pengaturan*
+setelah membaca layar persetujuan.
+
+**API key Groq tidak ada di aplikasi.** Key disimpan sebagai *secret* terenkripsi di server perantara
+Cloudflare Worker (gratis). Panduan lengkap: [server/ai-proxy/README.md](server/ai-proxy/README.md).
+Setelah server terpasang, isi alamatnya di `.env.production`:
+
+```
+VITE_AI_URL=https://geokubal-ai.NAMAKAMU.workers.dev
+```
+
+lalu `npm run deploy`. Tanpa `VITE_AI_URL`, fitur AI tersembunyi dan aplikasi tetap jalan seperti biasa.
 
 ## Cara Menjalankan
 
